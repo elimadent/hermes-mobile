@@ -27,7 +27,8 @@ let project = Project(
       name: "HermesMobile",
       destinations: [.iPhone],
       product: .app,
-      bundleId: "me.honcharenko.HermesMobile",
+      // Independent app identity so Hermes James can live beside the upstream TestFlight app.
+      bundleId: "com.elimadent.HermesJames",
       deploymentTargets: .iOS("18.0"),
       infoPlist: .extendingDefault(with: [
         // Wire the bundle version/short-version to the build settings below so a
@@ -35,6 +36,7 @@ let project = Project(
         // default otherwise hardcodes CFBundleVersion = 1, ignoring the setting).
         "CFBundleShortVersionString": "$(MARKETING_VERSION)",
         "CFBundleVersion": "$(CURRENT_PROJECT_VERSION)",
+        "CFBundleDisplayName": "Hermes James",
         "UILaunchScreen": ["UIColorName": ""],
         "HermesDefaultServerURL": .string(debugServerURL),
         // The app connects to user-specified self-hosted servers over http (Tailscale/LAN),
@@ -83,7 +85,8 @@ let project = Project(
           // archives the Release config but overrides the icon on the xcodebuild command
           // line (`ASSETCATALOG_COMPILER_APPICON_NAME=AppIconDev`) — a custom configuration
           // breaks Tuist's SwiftPM integration, so we switch the icon via a build setting.
-          "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+          // Keep the custom fork visually distinct from upstream Hermes on-device.
+          "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIconDev",
         ],
         configurations: [
           // Local dev → blue icon, so it's visually distinct from the production app.
@@ -105,7 +108,7 @@ let project = Project(
       name: "HermesMobileTests",
       destinations: [.iPhone],
       product: .unitTests,
-      bundleId: "me.honcharenko.HermesMobileTests",
+      bundleId: "com.elimadent.HermesJamesTests",
       deploymentTargets: .iOS("18.0"),
       sources: ["HermesMobileTests/**"],
       dependencies: [
